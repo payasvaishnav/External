@@ -1,0 +1,69 @@
+[
+  {
+    "id": "db-index-01", "topic": "Databases", "checked": false,
+    "question": "Ek table par index lagane se kya hota hai?",
+    "options": {
+      "A": "Reads aur writes dono fast ho jaate hain",
+      "B": "Reads aam taur par fast hote hain, writes thode slow",
+      "C": "Table ka size kam ho jaata hai",
+      "D": "Sirf writes fast hote hain"
+    },
+    "answer": "B", "why_prompt": "Kyun?",
+    "key_points": [
+      {"id": "k1", "marks": 3, "idea": "An index lets the database find rows without scanning the whole table",
+       "followup": "Index ke bina database us row ko dhoondhega kaise?",
+       "missing": "Index ke bina poori table scan karni padti hai. Yeh bolna tha."},
+      {"id": "k2", "marks": 3, "idea": "Every insert, update or delete that affects the indexed column must also update the index",
+       "followup": "Nayi row daali, toh index ka kya hoga?",
+       "missing": "Har write par index bhi update hota hai. Isliye writes slow."},
+      {"id": "k3", "marks": 2, "idea": "An index takes extra storage because it is a separate data structure",
+       "followup": "Yeh index rehta kahan hai? Hawa mein?",
+       "missing": "Index alag se jagah leta hai. Muft nahi hai."}
+    ],
+    "keyterms": ["index", "table scan", "B-tree", "insert", "update", "delete", "row", "column", "storage"],
+    "source": "https://www.postgresql.org/docs/current/indexes-intro.html"
+  },
+  {
+    "id": "os-thread-01", "topic": "Operating Systems", "checked": false,
+    "question": "Ek hi process ke do threads ke beech switch karna, do alag processes ke beech switch karne se kaisa hota hai?",
+    "options": {
+      "A": "Aam taur par mehenga",
+      "B": "Bilkul barabar",
+      "C": "Aam taur par sasta",
+      "D": "Threads mein context switch hota hi nahi"
+    },
+    "answer": "C", "why_prompt": "Kyun?",
+    "key_points": [
+      {"id": "k1", "marks": 3, "idea": "Threads of one process share the same address space, so the page table does not have to be switched",
+       "followup": "Dono threads ki memory alag hai, ya ek hi?",
+       "missing": "Dono threads ka address space ek hi hai. Page table badalna nahi padta."},
+      {"id": "k2", "marks": 3, "idea": "The TLB's cached address translations stay valid between threads of one process, while a process switch may flush them or make them useless",
+       "followup": "Process badla, toh TLB ka kya hoga?",
+       "missing": "Thread switch mein TLB ki entries kaam ki rehti hain. Process switch mein aksar bekaar."},
+      {"id": "k3", "marks": 2, "idea": "A thread switch still has to save and restore registers, the program counter and the stack pointer",
+       "followup": "Toh thread switch mein kuch bhi save nahi hota?",
+       "missing": "Registers aur program counter phir bhi save hote hain. Sasta hai, muft nahi."}
+    ],
+    "keyterms": ["thread", "process", "context switch", "address space", "page table", "TLB", "registers", "program counter", "stack pointer", "flush"],
+    "source": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+  },
+  {
+    "id": "net-udp-01", "topic": "Networks", "checked": false,
+    "question": "Live video call ke liye aam taur par kaunsa transport protocol behtar rehta hai?",
+    "options": {"A": "TCP", "B": "UDP", "C": "ICMP", "D": "ARP"},
+    "answer": "B", "why_prompt": "Kyun?",
+    "key_points": [
+      {"id": "k1", "marks": 3, "idea": "TCP resends lost packets and holds back later data until they arrive, which adds delay",
+       "followup": "TCP mein ek packet kho gaya. Ab baaki packets ka kya hoga?",
+       "missing": "TCP khoya packet dobara mangwata hai, aur tab tak baaki data rukta hai."},
+      {"id": "k2", "marks": 3, "idea": "In a live call a late packet is useless, so losing a little data is better than waiting for it",
+       "followup": "Do second purana video frame aa bhi gaya, toh kya karoge uska?",
+       "missing": "Live call mein der se aaya packet bekaar hai. Thoda loss chalega, delay nahi."},
+      {"id": "k3", "marks": 2, "idea": "UDP itself has no connection setup, acknowledgements or ordering, so it has less overhead",
+       "followup": "UDP bhejne se pehle handshake karta hai kya?",
+       "missing": "UDP mein handshake, acknowledgement aur ordering nahi hoti. Isliye overhead kam."}
+    ],
+    "keyterms": ["TCP", "UDP", "ICMP", "ARP", "packet", "retransmit", "handshake", "acknowledgement", "latency", "delay", "packet loss", "frame", "overhead"],
+    "source": "https://www.rfc-editor.org/rfc/rfc4336.txt"
+  }
+]
