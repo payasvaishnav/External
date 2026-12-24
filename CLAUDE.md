@@ -21,3 +21,6 @@
 - Never tune on the 15 "final" explanations in `eval/explanations.json`.
 - `.env` is one folder up, outside this repo. `load_dotenv` finds it.
 - Before changing any Sarvam call, read https://docs.sarvam.ai/api/developer-tools/build-with-ai.md
+- Speech: read the main model ID only from `TTS_MODEL` in `.env`. In code, docs and commits call it "Sarvam's latest TTS model".
+- Mood settings live in `private/`, which is not committed. A leak check runs on every commit; never skip it.
+- `app/lines.json` holds everything the external says. Change a line there, then run `python -m scripts.make_audio`.

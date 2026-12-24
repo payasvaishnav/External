@@ -7,3 +7,6 @@ __pycache__/
 eval/.cache/
 eval/reports/
 recordings/
+# Local only: voice settings and samples
+private/
+samples/

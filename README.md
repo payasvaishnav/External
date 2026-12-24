@@ -17,3 +17,8 @@ echo SARVAM_API_KEY=your_key > .env
 ```
 
 The game only uses questions marked `"checked": true` in `app/questions.json`.
+
+## The external's voice
+
+His lines are written and recorded in advance, in three moods: bored, suspicious and grudgingly impressed.
+The main set uses Sarvam's latest TTS model. A backup set uses `bulbul:v4-flash`.

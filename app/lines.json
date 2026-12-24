@@ -1,0 +1,52 @@
+{
+  "checked": false,
+  "speaker": null,
+  "common": {
+    "intro":        {"show": "Baithiye. Roll number baad mein. Pehla sawaal.", "say": "बैठिए। Roll number बाद में। पहला सवाल।"},
+    "why":          {"show": "Kyun?", "say": "क्यों?"},
+    "thinking-1":   {"show": "Hmm...", "say": "हम्म..."},
+    "thinking-2":   {"show": "Ek minute. Chai thandi ho rahi hai.", "say": "एक मिनट। चाय ठंडी हो रही है।"},
+    "retry-option": {"show": "Option saaf nahi suna. A, B, C ya D?", "say": "Option साफ़ नहीं सुना। A, B, C या D?"},
+    "retry-why":    {"show": "Wajah sunai nahi di. Dobara boliye, marks nahi katenge.", "say": "वजह सुनाई नहीं दी। दोबारा बोलिए, marks नहीं कटेंगे।"},
+    "full-1":       {"show": "Hmm. Theek hai. Aage badhte hain.", "say": "हम्म। ठीक है। आगे बढ़ते हैं।"},
+    "full-2":       {"show": "Yeh aapne padha hai, ya abhi socha hai?", "say": "यह आपने पढ़ा है, या अभी सोचा है?"},
+    "full-3":       {"show": "Sahi hai. Main bhi hairaan hoon.", "say": "सही है। मैं भी हैरान हूँ।"},
+    "partial-1":    {"show": "Aadhi baat bataayi. Aadhe marks.", "say": "आधी बात बताई। आधे marks।"},
+    "partial-2":    {"show": "Theek tha. Poora nahi tha.", "say": "ठीक था। पूरा नहीं था।"},
+    "low-1":        {"show": "Yeh jawab tha, ya sawaal hi wapas de diya?", "say": "यह जवाब था, या सवाल ही वापस दे दिया?"},
+    "low-2":        {"show": "Wajah abhi baaki hai. Likh lijiye.", "say": "वजह अभी बाकी है। लिख लीजिए।"},
+    "end":          {"show": "Bas. Viva khatam. Agle ko bhej dijiye.", "say": "बस। Viva ख़त्म। अगले को भेज दीजिए।"}
+  },
+  "questions": {
+    "db-index-01": {
+      "question":    "एक table पर index लगाने से क्या होता है?",
+      "answer":      {"show": "Nahi. Sahi jawab B. Reads aam taur par fast, writes thode slow.", "say": "नहीं। सही जवाब B। Reads आम तौर पर fast, writes थोड़े slow।"},
+      "k1-followup": "Index के बिना database उस row को ढूँढेगा कैसे?",
+      "k1-missing":  "Index के बिना पूरी table scan करनी पड़ती है। यह बोलना था।",
+      "k2-followup": "नई row डाली, तो index का क्या होगा?",
+      "k2-missing":  "हर write पर index भी update होता है। इसलिए writes slow।",
+      "k3-followup": "यह index रहता कहाँ है? हवा में?",
+      "k3-missing":  "Index अलग से जगह लेता है। मुफ़्त नहीं है।"
+    },
+    "os-thread-01": {
+      "question":    "एक ही process के दो threads के बीच switch करना, दो अलग processes के बीच switch करने से कैसा होता है?",
+      "answer":      {"show": "Nahi. Sahi jawab C. Aam taur par sasta.", "say": "नहीं। सही जवाब C। आम तौर पर सस्ता।"},
+      "k1-followup": "दोनों threads की memory अलग है, या एक ही?",
+      "k1-missing":  "दोनों threads का address space एक ही है। Page table बदलना नहीं पड़ता।",
+      "k2-followup": "Process बदला, तो TLB का क्या होगा?",
+      "k2-missing":  "Thread switch में TLB की entries काम की रहती हैं। Process switch में अक्सर बेकार।",
+      "k3-followup": "तो thread switch में कुछ भी save नहीं होता?",
+      "k3-missing":  "Registers और program counter फिर भी save होते हैं। सस्ता है, मुफ़्त नहीं।"
+    },
+    "net-udp-01": {
+      "question":    "Live video call के लिए आम तौर पर कौन सा transport protocol बेहतर रहता है?",
+      "answer":      {"show": "Nahi. Sahi jawab B. UDP.", "say": "नहीं। सही जवाब B। UDP।"},
+      "k1-followup": "TCP में एक packet खो गया। अब बाकी packets का क्या होगा?",
+      "k1-missing":  "TCP खोया packet दोबारा मँगवाता है, और तब तक बाकी data रुकता है।",
+      "k2-followup": "दो second पुराना video frame आ भी गया, तो क्या करोगे उसका?",
+      "k2-missing":  "Live call में देर से आया packet बेकार है। थोड़ा loss चलेगा, delay नहीं।",
+      "k3-followup": "UDP भेजने से पहले handshake करता है क्या?",
+      "k3-missing":  "UDP में handshake, acknowledgement और ordering नहीं होती। इसलिए overhead कम।"
+    }
+  }
+}
